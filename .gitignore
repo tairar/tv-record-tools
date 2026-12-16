@@ -1,0 +1,9 @@
+# この環境専用の設定・データ（見本は *.example.* を参照）
+config.env
+sort_rules.tsv
+folder_profiles.tsv
+*.lock
+
+# Python
+__pycache__/
+*.pyc
