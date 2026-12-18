@@ -44,10 +44,10 @@ cp sort_rules.example.tsv sort_rules.tsv
 | `TVREC_PROFILES` | 選択肢にするプロファイル名（`\|` 区切り） | **必須** |
 | `TVREC_DEFAULT_PROFILE` | 既定のプロファイル番号（1始まり） | `1` |
 | `TVREC_FOLDER_PROFILES` | フォルダ名→プロファイルの対応表 | `./folder_profiles.tsv` |
-| `TVREC_TS_ROOT` | `sort_ts.py` の対象フォルダ（引数省略時） | カレントディレクトリ |
+| `TVREC_TS_ROOT` | `sort_ts.py` の対象フォルダ（引数省略時） | なし（引数もなければエラー） |
 | `TVREC_SORT_RULES` | 振り分けルールのファイル | `./sort_rules.tsv` |
 | `TVREC_SORT_FALLBACK` | どのルールにも当てはまらないときのフォルダ名 | `その他` |
-| `TVREC_CLEAN_ROOT` | `remove_empty_dirs.sh` の対象フォルダ（引数省略時） | カレントディレクトリ |
+| `TVREC_CLEAN_ROOT` | `remove_empty_dirs.sh` の対象フォルダ（引数省略時） | なし（引数もなければエラー） |
 | `TVREC_CONFIG` | 設定ファイルの場所 | `./config.env` |
 
 `./` はスクリプトと同じ場所を指します。`config.env` はシェルとして実行せずに読み込むので、`$HOME` などの変数は展開されません。パスは絶対パスで書いてください。

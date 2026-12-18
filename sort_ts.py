@@ -4,9 +4,10 @@
 録画TSファイルを番組名ごとのフォルダに振り分けるスクリプト
 
 使い方:
-  ./sort_ts.py [ディレクトリ]          … 振り分け結果を表示するだけ（移動しない）
-  ./sort_ts.py [ディレクトリ] --move   … 実際にフォルダを作って移動する
-  ディレクトリを省略すると TVREC_TS_ROOT（未設定ならカレントディレクトリ）が対象
+  ./sort_ts.py <ディレクトリ>          … 振り分け結果を表示するだけ（移動しない）
+  ./sort_ts.py <ディレクトリ> --move   … 実際にフォルダを作って移動する
+  ディレクトリを省略すると TVREC_TS_ROOT が対象。どちらもなければエラー
+  （誤動作防止のため、カレントディレクトリを暗黙に対象にはしない）
 
 振り分けルールは TVREC_SORT_RULES で指定したTSVファイル
 （既定: スクリプトと同じ場所の sort_rules.tsv）から読み込む。
@@ -95,8 +96,8 @@ def main():
         description="録画TSファイルを番組名ごとのフォルダに振り分ける",
     )
     parser.add_argument(
-        "root", nargs="?", default=os.environ.get("TVREC_TS_ROOT", "."),
-        help="対象ディレクトリ（省略時は TVREC_TS_ROOT、未設定ならカレントディレクトリ）",
+        "root", nargs="?", default=os.environ.get("TVREC_TS_ROOT") or None,
+        help="対象ディレクトリ（省略時は TVREC_TS_ROOT。どちらもなければエラー）",
     )
     parser.add_argument(
         "--move", action="store_true",
@@ -104,6 +105,8 @@ def main():
     )
     args = parser.parse_args()
 
+    if not args.root:
+        parser.error("対象ディレクトリを指定してください（引数または TVREC_TS_ROOT）")
     root = Path(args.root)
     if not root.is_dir():
         parser.error(f"ディレクトリが見つかりません: {root}")
